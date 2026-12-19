@@ -1245,7 +1245,7 @@
 
   <script>
     /* ==================== CONSTANTS, AUTH & VIEWPORT KEYS ==================== */
-    const STORAGE_KEY = 'tunahold_care_v3_data';
+    const STORAGE_KEY = 'tunahold_care_v4_data';
     const AUTH_USERS_KEY = 'tunahold_care_users_v1';
     const AUTH_SESSION_KEY = 'tunahold_care_session_v1';
     const VIEWPORT_MODE_KEY = 'tunahold_care_viewport_mode';
@@ -1683,7 +1683,8 @@
           }
         }
       } catch (e) {}
-      appState.voyages = buildDefaultVoyages();
+      // Start empty on login/first load — user creates voyages manually (or clicks "Dữ liệu mẫu")
+      appState.voyages = [];
       saveState();
     }
 
