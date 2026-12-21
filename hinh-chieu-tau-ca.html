@@ -2,8 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bản vẽ 3 Hình chiếu Kỹ thuật Tàu cá &amp; Hầm BQSP (TCVN)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Bản vẽ 3 Hình chiếu Tàu câu cá ngừ &amp; Hầm BQSP PU–Composite (TCVN)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
@@ -18,33 +18,82 @@
     .mono {
       font-family: 'JetBrains Mono', monospace;
     }
+    .sheet-stage {
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+    .sheet-stage.is-zoomed {
+      touch-action: none;
+      cursor: grab;
+    }
+    .sheet-stage.is-zoomed.is-dragging {
+      cursor: grabbing;
+    }
+    .sheet-zoom-btn {
+      background-color: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      font-weight: 600;
+    }
+    .sheet-zoom-btn.is-active {
+      background-color: #0d2b4e !important;
+      color: #ffffff !important;
+      border-color: #0d2b4e !important;
+      font-weight: 700;
+    }
+    .sheet-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 60 !important;
+      max-width: none !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      border-radius: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      padding: 10px !important;
+    }
     @media print {
       @page { size: A3 landscape; margin: 6mm; }
       body { background: #ffffff !important; margin: 0; padding: 0; }
       .no-print { display: none !important; }
       .sheet-wrap { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+      #sheetZoomWrap { width: 100% !important; }
     }
   </style>
 </head>
-<body class="min-h-screen p-3 sm:p-6 flex flex-col items-center">
+<body class="min-h-screen p-2.5 sm:p-6 flex flex-col items-center">
 
   <!-- Top Toolbar -->
-  <div class="no-print w-full max-w-[1280px] mb-4 flex flex-wrap items-center justify-between gap-3 bg-[#0d2b4e] text-white px-4 py-3 rounded-xl shadow-md">
+  <div class="no-print w-full max-w-[1280px] mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2.5 bg-[#0d2b4e] text-white px-3.5 sm:px-4 py-3 rounded-xl shadow-md">
     <div>
-      <div class="text-sm sm:text-base font-extrabold tracking-tight">BẢN VẼ 3 HÌNH CHIẾU KỸ THUẬT TÀU CÁ &amp; HẦM BẢO QUẢN (BẢN XEM THỬ)</div>
-      <p class="text-xs text-slate-200 mt-0.5">Chuẩn hình chiếu góc thứ nhất (TCVN) · L = 19.500 mm · B = 5.200 mm · H = 4.000 mm</p>
+      <div class="text-sm sm:text-base font-extrabold tracking-tight">BẢN VẼ 3 HÌNH CHIẾU TÀU CÂU CÁ NGỪ ĐẠI DƯƠNG &amp; HẦM BQSP PU–COMPOSITE</div>
+      <p class="text-[11px] sm:text-xs text-slate-200 mt-0.5">Chuẩn hình chiếu góc thứ nhất (TCVN) · L = 19.500 mm · B = 5.200 mm · H = 4.000 mm · Vật liệu PU, Composite kết hợp IoT</p>
     </div>
-    <div class="flex flex-wrap items-center gap-2 text-xs">
-      <button id="btnToggleGuides" type="button" class="px-3 py-1.5 rounded-lg font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20">Ẩn/Hiện đường gióng chiếu</button>
-      <button id="btnDownloadSvg" type="button" class="px-3 py-1.5 rounded-lg font-bold bg-sky-500 hover:bg-sky-400 text-white">Tải file SVG</button>
-      <button id="btnPrintSheet" type="button" class="px-3 py-1.5 rounded-lg font-bold bg-emerald-500 hover:bg-emerald-400 text-white">In / Lưu PDF (A3)</button>
-      <a href="./" class="px-3 py-1.5 rounded-lg font-semibold bg-white text-[#0d2b4e] hover:bg-slate-100">← Về TunaHold Care</a>
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
+      <button id="btnToggleGuides" type="button" class="px-3 py-2 sm:py-1.5 rounded-lg font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20">Đường gióng</button>
+      <button id="btnDownloadSvg" type="button" class="px-3 py-2 sm:py-1.5 rounded-lg font-bold bg-sky-500 hover:bg-sky-400 text-white">Tải SVG</button>
+      <button id="btnPrintSheet" type="button" class="px-3 py-2 sm:py-1.5 rounded-lg font-bold bg-emerald-500 hover:bg-emerald-400 text-white">In / PDF (A3)</button>
+      <a href="./" class="px-3 py-2 sm:py-1.5 rounded-lg font-semibold bg-white text-[#0d2b4e] hover:bg-slate-100">← Về TunaHold Care</a>
     </div>
   </div>
 
   <!-- Blueprint Sheet -->
-  <div class="sheet-wrap w-full max-w-[1280px] bg-white rounded-xl border border-slate-300 shadow-lg p-3 sm:p-5 overflow-x-auto">
-    <svg id="orthoBlueprintSvg" viewBox="0 0 1240 860" class="w-full min-w-[920px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+  <div id="sheetCard" class="sheet-wrap w-full max-w-[1280px] bg-white rounded-xl border border-slate-300 shadow-lg p-2.5 sm:p-5 flex flex-col">
+    <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2.5 border-b border-slate-200 text-xs shrink-0">
+      <span class="text-slate-600 font-medium">Chụm 2 ngón để thu phóng · Kéo để di chuyển khi phóng to</span>
+      <div class="flex flex-wrap items-center gap-1" id="sheetZoomBar">
+        <button type="button" data-zoom-step="-40" class="px-2.5 py-1.5 rounded-md font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300">−</button>
+        <button type="button" data-zoom-val="100" class="sheet-zoom-btn is-active px-2.5 py-1.5 rounded-md">Vừa khung</button>
+        <button type="button" data-zoom-val="170" class="sheet-zoom-btn px-2.5 py-1.5 rounded-md">170%</button>
+        <button type="button" data-zoom-val="260" class="sheet-zoom-btn px-2.5 py-1.5 rounded-md">260%</button>
+        <button type="button" data-zoom-step="40" class="px-2.5 py-1.5 rounded-md font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300">+</button>
+        <button id="btnSheetFullscreen" type="button" class="px-2.5 py-1.5 rounded-md font-bold bg-sky-100 text-sky-900 border border-sky-200 hover:bg-sky-200">Toàn màn hình</button>
+      </div>
+    </div>
+    <div id="sheetStage" class="sheet-stage w-full flex-1 overflow-auto">
+      <div id="sheetZoomWrap" style="width: 100%; transition: width 0.15s ease;">
+        <svg id="orthoBlueprintSvg" viewBox="0 0 1240 860" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <pattern id="puHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width="8" height="8" fill="#fef08a" />
@@ -407,9 +456,9 @@
           <text x="14" y="125">• Buồng máy: <tspan font-weight="700" fill="#9a3412">Sườn 10–20</tspan> (dưới ca bin)</text>
           <text x="14" y="144">• Hầm cá 1: <tspan font-weight="700" fill="#1d4ed8">Sườn 20–28</tspan> (giáp vách máy)</text>
           <text x="14" y="163">• Hầm cá 2: <tspan font-weight="700" fill="#0284c7">Sườn 28–36</tspan> (Vách Xốp / Vách PU)</text>
-          <text x="14" y="182">• Kết cấu cách nhiệt: <tspan font-weight="700" fill="#0f172a">FRP + Xốp/PU + Mút + Nilon + Gỗ</tspan></text>
+          <text x="14" y="182">• Vật liệu hầm: <tspan font-weight="700" fill="#0f172a">PU Foam 120mm (λ=0.023) + Composite FRP</tspan></text>
           <text x="14" y="201">• Bố trí hầm: <tspan font-weight="700" fill="#0f172a">Dưới boong, kế tiếp từ ca bin đến mũi</tspan></text>
-          <text x="14" y="220">• Hệ giám sát: <tspan font-weight="700" fill="#059669">6 đầu dò PT100 + 1 cảm biến khí NH₃</tspan></text>
+          <text x="14" y="220">• Hệ thống IoT: <tspan font-weight="700" fill="#059669">6 đầu dò PT100/DS18B20 + ESP32 + Dự báo IoT</tspan></text>
         </g>
 
         <!-- Standard TCVN Title Block (Khung tên góc dưới phải) -->
@@ -422,10 +471,10 @@
           <line x1="286" y1="92" x2="286" y2="146" stroke="#0f172a" stroke-width="1.2" />
 
           <text x="178" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">TRƯỜNG ĐẠI HỌC NHA TRANG · KHOA KỸ THUẬT BIỂN</text>
-          <text x="178" y="30" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">HỆ THỐNG GIÁM SÁT HẦM CÁ NGỪ — TUNAHOLD CARE</text>
+          <text x="178" y="30" text-anchor="middle" font-size="8.2" font-weight="600" fill="#475569">HẦM BẢO QUẢN PU–COMPOSITE &amp; IOT DỰ BÁO NHIỆT ĐỘ</text>
 
-          <text x="178" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">BẢN VẼ 3 HÌNH CHIẾU TÀU CÁ</text>
-          <text x="178" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">&amp; BỐ TRÍ HẦM BẢO QUẢN SẢN PHẨM</text>
+          <text x="178" y="59" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">BẢN VẼ 3 HÌNH CHIẾU TÀU CÂU CÁ NGỪ</text>
+          <text x="178" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">&amp; MÔ HÌNH HẦM BQSP VẬT LIỆU PU, COMPOSITE</text>
 
           <text x="108" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Ký hiệu bản vẽ</text>
           <text x="108" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" class="mono">THC-BQSP-01</text>
@@ -437,7 +486,9 @@
           <text x="321" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">A3</text>
         </g>
       </g>
-    </svg>
+        </svg>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -458,6 +509,62 @@
       a.remove();
       URL.revokeObjectURL(url);
     });
+
+    (function () {
+      const stage = document.getElementById('sheetStage');
+      const wrap = document.getElementById('sheetZoomWrap');
+      const bar = document.getElementById('sheetZoomBar');
+      const card = document.getElementById('sheetCard');
+      const btnFs = document.getElementById('btnSheetFullscreen');
+      let zoomPct = 100;
+
+      function applyZoom(nextPct) {
+        zoomPct = Math.max(100, Math.min(350, Math.round(nextPct)));
+        wrap.style.width = zoomPct + '%';
+        stage.classList.toggle('is-zoomed', zoomPct > 102);
+        bar.querySelectorAll('.sheet-zoom-btn').forEach(b => {
+          b.classList.toggle('is-active', Number(b.dataset.zoomVal) === zoomPct);
+        });
+      }
+
+      bar.addEventListener('click', (e) => {
+        const zb = e.target.closest('button[data-zoom-val]');
+        if (zb) return applyZoom(Number(zb.dataset.zoomVal));
+        const sb = e.target.closest('button[data-zoom-step]');
+        if (sb) return applyZoom(zoomPct + Number(sb.dataset.zoomStep));
+      });
+
+      btnFs.addEventListener('click', () => {
+        const on = card.classList.toggle('sheet-fullscreen');
+        btnFs.textContent = on ? 'Đóng toàn màn hình' : 'Toàn màn hình';
+      });
+
+      let pinchDist = 0, pinchZoom = 100, pan = null;
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          pinchZoom = zoomPct;
+          pan = null;
+        } else if (e.touches.length === 1 && zoomPct > 102) {
+          pan = { x: e.touches[0].clientX, y: e.touches[0].clientY, sl: stage.scrollLeft, st: stage.scrollTop };
+        }
+      }, { passive: true });
+      stage.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && pinchDist > 0) {
+          e.preventDefault();
+          const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          applyZoom(pinchZoom * (d / pinchDist));
+        } else if (e.touches.length === 1 && pan && zoomPct > 102) {
+          e.preventDefault();
+          stage.scrollLeft = pan.sl - (e.touches[0].clientX - pan.x);
+          stage.scrollTop = pan.st - (e.touches[0].clientY - pan.y);
+        }
+      }, { passive: false });
+      stage.addEventListener('touchend', (e) => {
+        if (e.touches.length < 2) pinchDist = 0;
+        if (e.touches.length === 0) pan = null;
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
