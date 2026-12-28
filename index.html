@@ -1290,7 +1290,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
                   <h3 class="text-sm sm:text-base font-bold text-slate-900">Mạng 6 cảm biến nhiệt độ IoT (PT100/DS18B20) &amp; cảm biến phụ trợ NH₃</h3>
-                  <p class="text-xs text-slate-500">Thu thập đa điểm trong hầm PU–Composite (tâm cá, vách buồng máy, đáy hầm, miệng nắp) truyền qua Gateway ESP32</p>
+                  <p class="text-xs text-slate-500">Thu thập đa điểm trong hầm PU–Composite (giữa khối đá cá, vách buồng máy, đáy hầm, miệng nắp) truyền qua Gateway ESP32 · Tâm cá thực tế đo bằng que đo cầm tay</p>
                 </div>
                 <button id="btnJumpToLayout" type="button" class="text-xs font-semibold text-sky-700 hover:text-sky-800 inline-flex items-center gap-1">
                   <span>Xem trên sơ đồ kết cấu</span>
@@ -1512,10 +1512,13 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-sm sm:text-base font-bold text-slate-900">Cảm biến phụ trợ đánh giá độ tươi cá ngừ (Khí NH₃ — MQ-137)</h3>
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900">Cảm biến phụ trợ theo dõi khí NH₃ trong hầm (MQ-137)</h3>
                   <span id="nh3ChartBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border"></span>
                 </div>
-                <p class="text-xs text-slate-500 mt-0.5">Kênh cảm biến IoT bổ sung kiểm chứng chất lượng bảo quản trong hầm PU–Composite · Cảnh báo <strong class="text-amber-700">25.0 ppm</strong> · Báo động đỏ <strong class="text-rose-700">50.0 ppm</strong></p>
+                <p class="text-xs text-slate-500 mt-0.5">Kênh cảm biến theo dõi xu hướng khí trong hầm PU–Composite · Mốc tham chiếu ATLĐ <strong class="text-amber-700">25.0 ppm</strong> · Cảnh báo thông gió <strong class="text-rose-700">50.0 ppm</strong></p>
+                <div class="mt-2 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-[11.5px] leading-relaxed text-amber-900">
+                  <strong>Lưu ý khoa học:</strong> Ngưỡng <strong>NH₃ ≥ 25 ppm</strong> thường gặp trong <strong>an toàn lao động</strong> (giới hạn phơi nhiễm), <strong>chưa có cơ sở để kết luận cá hỏng</strong>. Muốn dùng nồng độ NH₃ để đánh giá chất lượng cá phải <strong>đối chứng với kết quả kiểm nghiệm</strong> (TVB-N, cảm quan, histamine/vi sinh).
+                </div>
               </div>
               <div class="flex items-center gap-3 text-xs shrink-0">
                 <div class="text-right">
@@ -1563,7 +1566,7 @@
                     <th class="px-3 py-2.5 text-right">TB Hầm</th>
                     <th class="px-3 py-2.5 text-right">S1 (Mũi)</th>
                     <th class="px-3 py-2.5 text-right">S2 (Đáy)</th>
-                    <th class="px-3 py-2.5 text-right">S3 (Tâm cá)</th>
+                    <th class="px-3 py-2.5 text-right" title="Đầu dò gắn cố định trong hầm đo nhiệt độ giữa khối đá cá (tâm cá đo bằng que đo cầm tay)">S3 (Khối đá cá)</th>
                     <th class="px-3 py-2.5 text-right">S4 (Vách máy)</th>
                     <th class="px-3 py-2.5 text-right">S5 (Hố thu)</th>
                     <th class="px-3 py-2.5 text-right">S6 (Nắp hầm)</th>
@@ -2179,7 +2182,7 @@
 
                         <!-- ========== INTERACTIVE HOLD 1 (Sườn 20..28, x=365..481) ========== -->
                         <g class="hold-zone" data-goto-temp-sensor="S3">
-                          <title>Bấm để mở biểu đồ nhiệt độ HẦM CÁ 1 (Tâm cá S3)</title>
+                          <title>Bấm để mở biểu đồ nhiệt độ HẦM CÁ 1 (Giữa khối đá cá S3)</title>
                           <rect x="365" y="164" width="116" height="84" fill="#dbeafe" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="2" pointer-events="all" />
                           <!-- Inner insulated wall (vách cách nhiệt giáp buồng máy) -->
                           <rect x="365" y="164" width="6" height="84" fill="url(#puHatch)" stroke="#1e3a8a" stroke-width="1" />
@@ -3006,8 +3009,9 @@
             <input id="mrS2" required type="number" step="0.1" value="-1.2" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">S3 - Tâm cá ngừ (°C)</label>
+            <label class="block font-semibold text-slate-700 mb-1">S3 - Giữa khối đá cá (°C)</label>
             <input id="mrS3" required type="number" step="0.1" value="-0.9" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+            <p class="text-[10.5px] text-slate-500 mt-1">Đầu dò cố định · Tâm cá đo bằng que cầm tay</p>
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">S4 - Vách phòng máy (°C)</label>
@@ -3024,7 +3028,7 @@
           <div class="col-span-2 pt-2 border-t border-slate-100">
             <label class="block font-semibold text-slate-700 mb-1">G1 - Nồng độ khí Amoniac NH₃ (ppm · MQ-137)</label>
             <input id="mrNh3" required type="number" step="0.1" min="0" max="500" value="8.2" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
-            <p class="text-[11px] text-slate-500 mt-1">Cá tươi: &lt; 25.0 ppm · Có mùi nhẹ: 25.0–50.0 ppm · Báo động đỏ: &gt; 50.0 ppm</p>
+            <p class="text-[11px] text-slate-500 mt-1">Dưới mức tham chiếu: &lt; 25.0 ppm · Tham chiếu ATLĐ: 25.0–50.0 ppm · Cần thông gió: &gt; 50.0 ppm. <em>Chưa có cơ sở kết luận cá hỏng; cần đối chứng kết quả kiểm nghiệm.</em></p>
           </div>
         </div>
         <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
@@ -3243,7 +3247,7 @@
             <div class="p-3 rounded-lg bg-sky-50/70 border border-sky-200 space-y-1">
               <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-sky-800">1. Tầng Cảm biến</div>
               <p class="text-[11.5px] font-semibold text-slate-800">6× PT100 / DS18B20 IP68</p>
-              <p class="text-[11px] text-slate-600">Đo tâm cá (S3), đáy hầm (S2), vách máy (S4), ngăn mũi (S1), hố thu (S5), nắp hầm (S6) + công tắc từ &amp; MQ-137.</p>
+              <p class="text-[11px] text-slate-600">Đo giữa khối đá cá (S3, đầu dò cố định), đáy hầm (S2), vách máy (S4), ngăn mũi (S1), hố thu (S5), nắp hầm (S6) + công tắc từ &amp; MQ-137. Nhiệt độ tâm cá đo bằng que đo cầm tay.</p>
             </div>
             <div class="p-3 rounded-lg bg-indigo-50/70 border border-indigo-200 space-y-1">
               <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-indigo-800">2. Thu thập &amp; Truyền tin</div>
@@ -3375,7 +3379,7 @@
     const SENSORS = [
       { id: 'S1', name: 'S1 · Hầm cá 2 (Ngăn mũi)', short: 'Hầm 2', zone: 'Hầm cá 2 (sườn 28–36) — khu vực đá dự trữ & vách xốp', type: 'PT100 môi trường hầm', depth: '0.8 m', x: 578, y: 194, labelDx: 15, labelDy: -10, color: '#0284c7' },
       { id: 'S2', name: 'S2 · Hầm cá 2 (Đáy hầm)', short: 'Đáy hầm', zone: 'Đáy hầm cá 2 trên cong giang / đà ngang đáy', type: 'PT100 chống nước IP68', depth: '1.9 m', x: 525, y: 234, labelDx: 14, labelDy: -10, color: '#2563eb' },
-      { id: 'S3', name: 'S3 · Đầu dò tâm cá ngừ (Hầm 1)', short: 'Tâm cá', zone: 'Hầm cá 1 (sườn 20–28) — đầu dò xuyên tâm cá ngừ', type: 'Đầu dò kim loại tâm cá', depth: '1.3 m', x: 425, y: 214, labelDx: 14, labelDy: -9, color: '#059669' },
+      { id: 'S3', name: 'S3 · Đầu dò giữa khối đá cá (Hầm 1)', short: 'Giữa khối đá cá', zone: 'Hầm cá 1 (sườn 20–28) — đầu dò gắn cố định trong hầm đo giữa khối đá cá (tâm cá đo bằng que đo cầm tay)', type: 'PT100 cố định (giữa khối đá cá)', depth: '1.3 m', x: 425, y: 214, labelDx: 14, labelDy: -9, color: '#059669' },
       { id: 'S4', name: 'S4 · Hầm cá 1 (Vách buồng máy)', short: 'Vách máy', zone: 'Hầm cá 1 sát vách cách nhiệt giáp buồng máy (sườn 20)', type: 'PT100 cảnh báo truyền nhiệt', depth: '1.2 m', x: 378, y: 204, labelDx: -70, labelDy: -10, color: '#ea580c' },
       { id: 'S5', name: 'S5 · Hố thu nước tan băng', short: 'Hố thu nước', zone: 'Đáy hầm cá 1 — hố thu nước đá tan & dịch cá', type: 'Cảm biến nhiệt + mực nước', depth: '2.1 m', x: 452, y: 236, labelDx: -68, labelDy: -10, color: '#7c3aed' },
       { id: 'S6', name: 'S6 · Miệng nắp hầm', short: 'Nắp hầm', zone: 'Miệng nắp hầm trên boong khai thác & công tắc từ nắp', type: 'Nhiệt độ + Công tắc từ nắp', depth: '0.2 m', x: 538, y: 152, labelDx: -28, labelDy: -34, color: '#db2777' }
@@ -4035,11 +4039,13 @@
       const openAlerts = v.alerts.filter(a => a.status !== 'Đã xử lý').length;
       const resolvedAlerts = v.alerts.length - openAlerts;
 
-      let verdict = { text: 'ĐẠT CHUẨN SASHIMI', cls: 'bg-emerald-100 text-emerald-800 border border-emerald-300', desc: `Chuyến biển duy trì chuỗi lạnh ổn định (${sopRate}% điểm đo đạt chuẩn SOP ${v.minTemp.toFixed(1)} ~ ${v.maxTemp.toFixed(1)}°C), nồng độ khí NH₃ tối đa ${maxNh3.toFixed(1)} ppm nằm trong ngưỡng an toàn.` };
-      if (sopRate < 80 || maxNh3 > NH3_MAX_PPM) {
-        verdict = { text: 'KHÔNG ĐẠT — CẦN TÁCH LÔ', cls: 'bg-rose-100 text-rose-800 border border-rose-300', desc: `Tỉ lệ đạt chuẩn SOP chỉ đạt ${sopRate}% hoặc nồng độ khí NH₃ vượt mức nguy hiểm (${maxNh3.toFixed(1)} ppm). Đề nghị kiểm tra cảm quan lô cá trước khi nhập kho xuất khẩu.` };
-      } else if (sopRate < 95 || maxNh3 >= NH3_WARN_PPM || openAlerts > 0) {
-        verdict = { text: 'CẦN KIỂM TRA BỔ SUNG', cls: 'bg-amber-100 text-amber-800 border border-amber-300', desc: `Tỉ lệ đạt chuẩn SOP đạt ${sopRate}% (còn ${openAlerts} cảnh báo chưa đóng hoặc có thời điểm chạm ngưỡng cảnh báo NH₃). Khuyến nghị kiểm định bổ sung trước khi cấp chứng nhận.` };
+      let verdict = { text: 'ĐẠT CHUẨN SASHIMI', cls: 'bg-emerald-100 text-emerald-800 border border-emerald-300', desc: `Chuyến biển duy trì chuỗi lạnh ổn định (${sopRate}% điểm đo đạt chuẩn SOP ${v.minTemp.toFixed(1)} ~ ${v.maxTemp.toFixed(1)}°C). NH₃ tối đa ghi nhận ${maxNh3.toFixed(1)} ppm (chỉ tham khảo an toàn lao động, chưa đối chứng kiểm nghiệm để đánh giá chất lượng cá).` };
+      if (sopRate < 80) {
+        verdict = { text: 'KHÔNG ĐẠT — CẦN TÁCH LÔ', cls: 'bg-rose-100 text-rose-800 border border-rose-300', desc: `Tỉ lệ đạt chuẩn nhiệt độ SOP chỉ đạt ${sopRate}%. Đề nghị đo lại tâm cá bằng que đo cầm tay và kiểm nghiệm chất lượng lô cá (TVB-N, cảm quan, histamine) trước khi nhập kho xuất khẩu.` };
+      } else if (sopRate < 95 || openAlerts > 0) {
+        verdict = { text: 'CẦN KIỂM TRA BỔ SUNG', cls: 'bg-amber-100 text-amber-800 border border-amber-300', desc: `Tỉ lệ đạt chuẩn nhiệt độ SOP đạt ${sopRate}% (còn ${openAlerts} cảnh báo chưa đóng). NH₃ tối đa ${maxNh3.toFixed(1)} ppm chỉ mang tính tham khảo ATLĐ; khuyến nghị đối chứng kết quả kiểm nghiệm trước khi cấp chứng nhận.` };
+      } else if (maxNh3 >= NH3_WARN_PPM) {
+        verdict = { text: 'ĐẠT SOP NHIỆT — CẦN ĐỐI CHỨNG NH₃', cls: 'bg-amber-100 text-amber-800 border border-amber-300', desc: `Nhiệt độ hầm đạt chuẩn SOP (${sopRate}%). Khí NH₃ tối đa đạt ${maxNh3.toFixed(1)} ppm (chạm mốc tham chiếu an toàn lao động ≥ 25 ppm, chưa có cơ sở kết luận cá hỏng). Đề nghị thông gió và đối chứng bằng kết quả kiểm nghiệm (TVB-N, cảm quan, vi sinh).` };
       }
 
       const certCode = `THC-${v.vesselCode.replace(/[^A-Z0-9]/g, '')}-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}`;
@@ -4281,9 +4287,9 @@
     }
 
     function classifyNh3(ppm) {
-      if (ppm > NH3_MAX_PPM) return { code: 'danger', label: 'Báo động NH₃', short: 'Có mùi nặng', bg: 'bg-rose-50 text-rose-700 border-rose-200', hex: '#e11d48' };
-      if (ppm >= NH3_WARN_PPM) return { code: 'warn', label: 'Cảnh báo mùi', short: 'Có mùi nhẹ', bg: 'bg-amber-50 text-amber-800 border-amber-300', hex: '#d97706' };
-      return { code: 'ok', label: 'Tươi · An toàn', short: 'Cá tươi', bg: 'bg-emerald-50 text-emerald-700 border-emerald-200', hex: '#059669' };
+      if (ppm > NH3_MAX_PPM) return { code: 'danger', label: 'Vượt mức tham chiếu cao', short: 'Cần thông gió', bg: 'bg-rose-50 text-rose-700 border-rose-200', hex: '#e11d48' };
+      if (ppm >= NH3_WARN_PPM) return { code: 'warn', label: 'Chạm mức tham chiếu ATLĐ', short: 'Tham chiếu ATLĐ', bg: 'bg-amber-50 text-amber-800 border-amber-300', hex: '#d97706' };
+      return { code: 'ok', label: 'Dưới mức tham chiếu', short: 'Thấp · Theo dõi', bg: 'bg-emerald-50 text-emerald-700 border-emerald-200', hex: '#059669' };
     }
 
     function classifyTemp(val, min, max) {
@@ -4654,7 +4660,7 @@
           <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-2.5">
             <div class="h-full rounded-full transition-all duration-300" style="width:${nh3Pct}%; background:${nh3Cls.hex};"></div>
           </div>
-          <p class="text-[10px] text-slate-500 mt-1 tabular-nums">MQ-137 · Cảnh báo ≥ 25 · Đỏ &gt; 50 ppm</p>
+          <p class="text-[10px] text-slate-500 mt-1 tabular-nums">MQ-137 · Tham chiếu ATLĐ: 25 · Thông gió: 50 ppm (chưa đối chứng chất lượng cá)</p>
         </div>`
         : `
         <div class="card-surface kpi-card p-4 sm:p-5 bg-slate-50/80 border-dashed">
@@ -4677,11 +4683,11 @@
         </div>
         <div class="card-surface kpi-card p-4 sm:p-5" style="--kpi-accent:${coreCls.hex};">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <span class="text-xs font-semibold text-slate-600">Tâm cá ngừ (S3)</span>
+            <span class="text-xs font-semibold text-slate-600">Giữa khối đá cá (S3)</span>
             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${coreCls.bg}">${coreCls.label}</span>
           </div>
           <div class="text-2xl sm:text-[28px] font-extrabold ${coreCls.code === 'danger' ? 'text-rose-600' : coreCls.code === 'warn' ? 'text-amber-600' : 'text-emerald-700'} mt-2.5 leading-none">${formatTempHtml(latest.temps.S3)}</div>
-          <p class="text-[11px] text-slate-500 mt-2">Đo trực tiếp ngăn chính</p>
+          <p class="text-[11px] text-slate-500 mt-2">Đầu dò cố định · Tâm cá đo bằng que cầm tay</p>
         </div>
         ${nh3KpiHtml}
         <div class="card-surface kpi-card p-4">
@@ -4730,7 +4736,7 @@
           </div>
           <div class="text-[11px] text-slate-500 mt-1.5 flex flex-wrap items-center justify-between gap-1">
             <span>${GAS_SENSOR.type} · Lắp tại trần nắp hầm</span>
-            <span class="tabular-nums font-medium text-slate-600">An toàn &lt; 25.0 ppm · Báo động &gt; 50.0 ppm</span>
+            <span class="tabular-nums font-medium text-slate-600">Mốc tham chiếu ATLĐ: 25.0 ppm · Thông gió: &gt; 50.0 ppm</span>
           </div>
         </button>
       `
@@ -4784,7 +4790,7 @@
           <div class="font-bold text-slate-800 mb-2">Hệ thống IoT &amp; Chuẩn SOP</div>
           <div class="flex justify-between gap-2"><span class="text-slate-500">Gateway IoT:</span><span class="font-mono font-semibold text-right">${v.gatewayId} (ESP32)</span></div>
           <div class="flex justify-between gap-2"><span class="text-slate-500">Dải nhiệt SOP:</span><span class="metric-num font-bold text-sky-700">${v.minTemp.toFixed(1)} ~ ${v.maxTemp.toFixed(1)} °C</span></div>
-          <div class="flex justify-between gap-2"><span class="text-slate-500">Cảm biến phụ trợ NH₃:</span><span class="metric-num font-bold text-amber-700">25.0 / <span class="text-rose-700">50.0 ppm</span></span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">Mốc tham chiếu NH₃ (ATLĐ):</span><span class="metric-num font-bold text-amber-700">25.0 / <span class="text-rose-700">50.0 ppm</span></span></div>
           <div class="flex justify-between gap-2"><span class="text-slate-500">Cập nhật cuối:</span><span class="font-semibold tabular-nums">${formatTime(latest.timestamp)}</span></div>
         </div>
       `;
@@ -5058,7 +5064,7 @@
           border: 'border-rose-600 bg-rose-50/75',
           pill: 'bg-rose-600 text-white border-rose-700',
           title: `🔴 BÁO ĐỘNG ĐỎ IoT (Vượt ngưỡng + Còi): Đã vượt ${f.dangerTemp.toFixed(1)}°C — Nạp khẩn ~${f.totalIceKg} kg đá!`,
-          sub: `Hiện tại: ${f.currentTemp.toFixed(1)}°C (Tâm cá S3: ${f.coreTemp.toFixed(1)}°C) · Cảm biến IoT kích hoạt cảnh báo vượt ngưỡng tức thời.`
+          sub: `Hiện tại: ${f.currentTemp.toFixed(1)}°C (Giữa khối đá cá S3: ${f.coreTemp.toFixed(1)}°C) · Cảm biến IoT kích hoạt cảnh báo vượt ngưỡng tức thời.`
         }
       }[f.level];
 
@@ -5097,7 +5103,7 @@
       const snapMeta = document.getElementById('aiSnapshotMeta');
       if (snapMeta) {
         const rateSign = f.effectiveRate >= 0 ? '+' : '';
-        snapMeta.textContent = `Hiện tại: ${f.currentTemp.toFixed(1)}°C (Tâm cá S3: ${f.coreTemp.toFixed(1)}°C) · Tốc độ: ${rateSign}${f.effectiveRate.toFixed(2)}°C/h · Nắp: ${f.hatchOpen ? 'Mở' : 'Kín'}`;
+        snapMeta.textContent = `Hiện tại: ${f.currentTemp.toFixed(1)}°C (Giữa khối đá cá S3: ${f.coreTemp.toFixed(1)}°C) · Tốc độ: ${rateSign}${f.effectiveRate.toFixed(2)}°C/h · Nắp: ${f.hatchOpen ? 'Mở' : 'Kín'}`;
       }
 
       // Parallel threshold badge (independent of AI)
@@ -5556,7 +5562,7 @@
       const onlyCore = !appState.hiddenSensors['S3'] && SENSORS.filter(s => s.id !== 'S3').every(s => appState.hiddenSensors[s.id]);
       const quickBtn = `
         <button type="button" data-toggle-sensor="${onlyCore ? 'ALL' : 'ONLY_S3'}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${onlyCore ? 'bg-[#0d2b4e] text-white border-[#0d2b4e]' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-300'}">
-          <span>${onlyCore ? 'Hiện tất cả 6 đầu dò' : 'Chỉ xem S3 (Tâm cá)'}</span>
+          <span>${onlyCore ? 'Hiện tất cả 6 đầu dò' : 'Chỉ xem S3 (Khối đá cá)'}</span>
         </button>
       `;
       document.getElementById('chartSensorToggles').innerHTML = SENSORS.map(s => {
@@ -5733,7 +5739,7 @@
               pointHitRadius: 18
             },
             {
-              label: 'Ngưỡng cảnh báo mùi (25.0 ppm)',
+              label: 'Tham chiếu ATLĐ (25.0 ppm · chưa đối chứng chất lượng cá)',
               data: labels.map(() => NH3_WARN_PPM),
               borderColor: '#d97706',
               borderWidth: 1.5,
@@ -5742,7 +5748,7 @@
               fill: false
             },
             {
-              label: 'Ngưỡng báo động đỏ (50.0 ppm)',
+              label: 'Mức cảnh báo thông gió (50.0 ppm)',
               data: labels.map(() => NH3_MAX_PPM),
               borderColor: '#e11d48',
               borderWidth: 1.8,
@@ -6050,7 +6056,7 @@
     const SENSOR_3D_POS = {
       S1: { x: 4.5, y: 0.75, z: 0.55 },   // Hầm cá 2 - ngăn mũi
       S2: { x: 3.1, y: -0.32, z: -0.3 },  // Hầm cá 2 - đáy hầm
-      S3: { x: 1.0, y: 0.35, z: 0.1 },    // Hầm cá 1 - tâm cá ngừ
+      S3: { x: 1.0, y: 0.35, z: 0.1 },    // Hầm cá 1 - đầu dò cố định giữa khối đá cá
       S4: { x: -0.45, y: 0.45, z: 0.25 }, // Hầm cá 1 - giáp buồng máy
       S5: { x: 1.55, y: -0.35, z: 0.4 },  // Hố thu nước tan băng
       S6: { x: 3.3, y: 1.58, z: 0.0 },    // Miệng nắp hầm trên boong
@@ -6842,15 +6848,16 @@
         cls = classifyNh3(ppm);
         sparkData = v.readings.slice(-12).map(r => getReadingNh3(r));
         if (valLabelEl) valLabelEl.textContent = 'Nồng độ NH₃ hiện tại';
-        if (deltaLabelEl) deltaLabelEl.textContent = 'Đánh giá độ tươi';
+        if (deltaLabelEl) deltaLabelEl.textContent = 'Ghi chú tham chiếu';
         document.getElementById('inspectorTemp').innerHTML = formatPpmHtml(ppm);
         const deltaEl = document.getElementById('inspectorDelta');
-        deltaEl.textContent = ppm > NH3_MAX_PPM ? `+${(ppm - NH3_MAX_PPM).toFixed(1)} ppm vượt mức đỏ` : ppm >= NH3_WARN_PPM ? 'Bắt đầu có mùi amoniac' : 'Không mùi · Cá ngừ tươi';
+        deltaEl.textContent = ppm > NH3_MAX_PPM ? `+${(ppm - NH3_MAX_PPM).toFixed(1)} ppm vượt mức thông gió (cần kiểm nghiệm mẫu)` : ppm >= NH3_WARN_PPM ? 'Chạm mức tham chiếu ATLĐ (chưa đối chứng chất lượng cá)' : 'Dưới mức ATLĐ · Đánh giá độ tươi cần kiểm nghiệm';
         deltaEl.className = `text-xs font-bold mt-1 ${cls.code === 'danger' ? 'text-rose-600' : cls.code === 'warn' ? 'text-amber-600' : 'text-emerald-600'}`;
         document.getElementById('inspectorSpecs').innerHTML = `
           <div class="flex justify-between gap-2 py-1.5 border-b border-slate-100"><span class="text-slate-500">Loại cảm biến</span><span class="font-semibold text-slate-800 text-right">${s.type}</span></div>
           <div class="flex justify-between gap-2 py-1.5 border-b border-slate-100"><span class="text-slate-500">Vị trí lắp đặt</span><span class="font-semibold text-slate-800 text-right">${s.depth} (trần nắp hầm)</span></div>
-          <div class="flex justify-between gap-2 py-1.5 border-b border-slate-100"><span class="text-slate-500">Ngưỡng cảnh báo / đỏ</span><span class="metric-num font-semibold text-slate-800">25.0 / 50.0 ppm</span></div>
+          <div class="flex justify-between gap-2 py-1.5 border-b border-slate-100"><span class="text-slate-500">Tham chiếu ATLĐ / Thông gió</span><span class="metric-num font-semibold text-slate-800">25.0 / 50.0 ppm</span></div>
+          <div class="flex justify-between gap-2 py-1.5 border-b border-slate-100"><span class="text-slate-500">Cơ sở đánh giá cá</span><span class="font-semibold text-amber-700 text-right">Cần đối chứng kiểm nghiệm</span></div>
           <div class="flex justify-between gap-2 py-1.5"><span class="text-slate-500">Tín hiệu truyền tin</span><span class="font-semibold text-emerald-700 tabular-nums">Ổn định (${latest.battery}% pin)</span></div>
         `;
         if (gotoBtn) gotoBtn.querySelector('span').textContent = 'Mở biểu đồ khí NH₃ (MQ-137)';
@@ -7263,7 +7270,7 @@
       if (liveAlarmState.mode === 'ammonia') {
         const nh3Now = latest ? getReadingNh3(latest) : 68.5;
         document.getElementById('alarmBannerText').textContent =
-          `Tàu ${v.vesselCode} · Phát hiện mùi Amoniac (NH₃) ${nh3Now.toFixed(1)} ppm — vượt ngưỡng ${NH3_MAX_PPM.toFixed(1)} ppm! Kiểm tra độ tươi cá & thông gió hầm ngay!`;
+          `Tàu ${v.vesselCode} · Khí Amoniac (NH₃) ${nh3Now.toFixed(1)} ppm — vượt mức cảnh báo thông gió ${NH3_MAX_PPM.toFixed(1)} ppm! Mở thông gió & kiểm nghiệm mẫu cá (không tự kết luận hỏng chỉ từ ppm).`;
       } else {
         const sensorObj = SENSORS.find(s => s.id === sid) || SENSORS[2];
         const tempVal = latest ? latest.temps[sid] : v.maxTemp + 1.8;
@@ -7438,10 +7445,10 @@
         status: 'Tiếp nhận',
         isLiveEmergency: true,
         value: spikeNh3.toFixed(1) + ' ppm',
-        threshold: `< ${NH3_WARN_PPM.toFixed(1)} ppm (Đỏ > ${NH3_MAX_PPM.toFixed(1)} ppm)`,
+        threshold: `Tham chiếu ATLĐ: ${NH3_WARN_PPM.toFixed(1)} ppm · Thông gió > ${NH3_MAX_PPM.toFixed(1)} ppm`,
         timestamp: nowIso,
         location: last.location,
-        description: customDesc || `CẢNH BÁO MÙI AMONIAC TRỰC TIẾP: Cảm biến MQ-137 (G1) ghi nhận khí NH₃ tăng vọt lên ${spikeNh3.toFixed(1)} ppm do cá ngừ phát sinh mùi phân hủy. Cần mở quạt thông gió, kiểm tra mẻ cá và bổ sung đá lạnh ngay!`
+        description: customDesc || `CẢNH BÁO NỒNG ĐỘ NH₃ CAO TRỰC TIẾP: Cảm biến MQ-137 (G1) ghi nhận khí NH₃ tăng lên ${spikeNh3.toFixed(1)} ppm. Cần mở quạt thông gió để đảm bảo an toàn lao động, đo tâm cá bằng que đo cầm tay và lấy mẫu kiểm nghiệm (TVB-N, cảm quan) trước khi kết luận chất lượng cá.`
       });
 
       liveAlarmState.active = true;
@@ -7580,7 +7587,7 @@
       }
       showToast(
         wasMode === 'ammonia'
-          ? 'Đã xử lý xong mùi Amoniac (NH₃)! Còi báo động đã tắt và nồng độ khí hầm trở về mức an toàn (7.8 ppm).'
+          ? 'Đã xử lý xong cảnh báo khí Amoniac (NH₃)! Còi báo động đã tắt và nồng độ khí hầm trở về dưới mức tham chiếu (7.8 ppm).'
           : 'Sự cố đã được xử lý! Còi báo động đã tắt và nhiệt độ hầm về chuẩn SOP.',
         'success'
       );
@@ -7597,7 +7604,7 @@
 
       const steps = [
         { p: 25, msg: 'Đang đồng bộ tọa độ GPS & hải trình từ tàu ' + v.vesselCode + '...' },
-        { p: 55, msg: 'Đang sinh chuỗi số đo 6 cảm biến hầm composite (tâm cá, đá sệt, vách máy)...' },
+        { p: 55, msg: 'Đang sinh chuỗi số đo 6 cảm biến hầm composite (giữa khối đá cá, đá sệt, vách máy)...' },
         { p: 85, msg: 'Đang kiểm tra vượt ngưỡng SOP và ghi nhận hồ sơ cảnh báo...' },
         { p: 100, msg: 'Hoàn tất đồng bộ dữ liệu hầm bảo quản!' }
       ];
@@ -8412,12 +8419,12 @@
         closeModal('modalReading');
         const dangerLimit = v.methodKey === 'frozen' ? v.maxTemp : Math.max(v.maxTemp, 4.0);
         if (nh3Ppm > NH3_MAX_PPM) {
-          triggerLiveAmmoniaIncident(v.id, `Ghi nhận thủ công nồng độ khí Amoniac đạt ${nh3Ppm.toFixed(1)} ppm — vượt ngưỡng báo động đỏ ${NH3_MAX_PPM.toFixed(1)} ppm!`, nh3Ppm);
+          triggerLiveAmmoniaIncident(v.id, `Ghi nhận thủ công nồng độ khí Amoniac đạt ${nh3Ppm.toFixed(1)} ppm — vượt mức cảnh báo thông gió ${NH3_MAX_PPM.toFixed(1)} ppm (cần đối chứng kiểm nghiệm trước khi đánh giá chất lượng cá)!`, nh3Ppm);
         } else if (avg >= dangerLimit || temps.S3 >= dangerLimit) {
           triggerLiveOverheatIncident(v.id, 'S3', `Cảnh báo vượt ngưỡng nhiệt độ: Số đo thủ công đạt ${Math.max(avg, temps.S3).toFixed(1)}°C (ngưỡng ${dangerLimit.toFixed(1)}°C) — kích hoạt báo động đỏ & còi!`);
         } else {
           renderTemperatureTab();
-          showToast(nh3Ppm >= NH3_WARN_PPM ? `Đã lưu số đo · Cảnh báo mùi NH₃ nhẹ (${nh3Ppm.toFixed(1)} ppm).` : 'Đã ghi nhận bản ghi số đo thủ công mới!', nh3Ppm >= NH3_WARN_PPM ? 'warn' : 'success');
+          showToast(nh3Ppm >= NH3_WARN_PPM ? `Đã lưu số đo · NH₃ chạm mức tham chiếu ATLĐ (${nh3Ppm.toFixed(1)} ppm — chưa đối chứng chất lượng cá).` : 'Đã ghi nhận bản ghi số đo thủ công mới!', nh3Ppm >= NH3_WARN_PPM ? 'warn' : 'success');
         }
       });
 
@@ -8710,14 +8717,14 @@
       document.getElementById('btnCreateTestAlert').addEventListener('click', () => {
         const v = getSelectedVoyage();
         if (!v) return;
-        triggerLiveOverheatIncident(v.id, 'S3', 'Sự cố kiểm thử trực tiếp: Đầu dò tâm cá ngừ (S3) tăng nhiệt vượt ngưỡng SOP — kích hoạt báo động đỏ & còi cảnh báo.');
+        triggerLiveOverheatIncident(v.id, 'S3', 'Sự cố kiểm thử trực tiếp: Đầu dò giữa khối đá cá (S3) tăng nhiệt vượt ngưỡng SOP — kích hoạt báo động đỏ & còi cảnh báo.');
       });
 
       document.getElementById('btnCreateTestNh3Alert').addEventListener('click', () => {
         if (!requirePlanFeature('hasNh3', 'Kiểm thử cảm biến mùi NH₃ yêu cầu gói Chuyên nghiệp trở lên!')) return;
         const v = getSelectedVoyage();
         if (!v) return;
-        triggerLiveAmmoniaIncident(v.id, 'Kiểm thử trực tiếp cảm biến MQ-137 (G1): Cá ngừ trong hầm phát sinh mùi Amoniac (NH₃) vượt ngưỡng 50.0 ppm — kích hoạt báo động đỏ & còi cảnh báo.');
+        triggerLiveAmmoniaIncident(v.id, 'Kiểm thử trực tiếp cảm biến MQ-137 (G1): Nồng độ khí NH₃ vượt mức cảnh báo thông gió 50.0 ppm — kích hoạt còi & đề nghị kiểm nghiệm mẫu cá (ngưỡng ppm chưa thay thế kết quả kiểm nghiệm).');
       });
 
       document.getElementById('alertsListContainer').addEventListener('click', (e) => {
