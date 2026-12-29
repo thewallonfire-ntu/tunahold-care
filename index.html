@@ -1157,7 +1157,7 @@
             <div class="flex items-start sm:items-center justify-between gap-2">
               <div>
                 <h2 class="text-sm sm:text-base font-bold text-slate-900">Danh sách kịch bản tàu &amp; chuyến biển mẫu <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">Dữ liệu mô phỏng</span></h2>
-                <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Chọn <strong>Xem</strong> để mở giao diện mô phỏng 5 tab + 7 tình huống thực tế (chưa lắp đặt thực tế trên tàu).</p>
+                <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Chọn <strong>Xem</strong> để mở giao diện giám sát 4 tab &amp; mô hình 3D (chưa lắp đặt thực tế trên tàu).</p>
               </div>
             </div>
             <div class="flex items-center gap-2 w-full sm:w-auto">
@@ -7422,19 +7422,22 @@
           return;
         }
       });
-      document.getElementById('pricingCardsGrid').addEventListener('click', (e) => {
-        const pick = e.target.closest('button[data-pick-plan]');
-        if (!pick) return;
-        const sel = document.getElementById('leadPlan');
-        if (sel) {
-          const val = pick.dataset.pickPlan;
-          for (const opt of sel.options) {
-            if (opt.value.includes(val)) { sel.value = opt.value; break; }
+      const pricingGridEl = document.getElementById('pricingCardsGrid');
+      if (pricingGridEl) {
+        pricingGridEl.addEventListener('click', (e) => {
+          const pick = e.target.closest('button[data-pick-plan]');
+          if (!pick) return;
+          const sel = document.getElementById('leadPlan');
+          if (sel) {
+            const val = pick.dataset.pickPlan;
+            for (const opt of sel.options) {
+              if (opt.value.includes(val)) { sel.value = opt.value; break; }
+            }
           }
-        }
-        const nameInput = document.getElementById('leadName');
-        if (nameInput) nameInput.focus();
-      });
+          const nameInput = document.getElementById('leadName');
+          if (nameInput) nameInput.focus();
+        });
+      }
       const formPricingLeadEl = document.getElementById('formPricingLead');
       if (formPricingLeadEl) {
         formPricingLeadEl.addEventListener('submit', (e) => {
