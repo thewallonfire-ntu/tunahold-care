@@ -1063,13 +1063,6 @@
             <span class="sm:hidden">DS Tàu</span>
           </button>
 
-          <!-- Research Topic & IoT Architecture Button -->
-          <button id="btnOpenPricing" type="button" title="Xem hồ sơ đề tài, cấu hình hầm PU–Composite &amp; kiến trúc hệ thống IoT" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 sm:py-1.5 min-h-[38px] rounded-lg text-[11px] sm:text-xs font-semibold bg-sky-400/20 hover:bg-sky-400/30 text-sky-100 border border-sky-300/35 transition">
-            <i data-lucide="cpu" class="w-3.5 h-3.5 text-sky-300 shrink-0"></i>
-            <span id="headerPlanLabel" class="hidden sm:inline">Đề tài · PU 120mm</span>
-            <span id="headerPlanLabelShort" class="sm:hidden font-bold">IoT · PU</span>
-          </button>
-
           <!-- Toggle Mobile / Desktop 1:1 Viewport Mode -->
           <button id="btnToggleDesktopMode" type="button" title="Chuyển đổi giao diện Điện thoại / Máy tính 1:1" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 sm:py-1.5 min-h-[38px] rounded-lg text-[11px] sm:text-xs font-semibold bg-white/15 hover:bg-white/25 text-sky-100 border border-white/20 transition">
             <i data-lucide="monitor-smartphone" class="w-3.5 h-3.5 text-sky-300 shrink-0"></i>
@@ -2512,94 +2505,6 @@
     </div>
   </div>
 
-  <!-- Research Topic Dossier, PU–Composite Configs & IoT Architecture Modal -->
-  <div id="modalPricing" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-4">
-    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92dvh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0 bg-[#0d2b4e] text-white">
-        <div class="min-w-0 flex-1">
-          <div class="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-sky-300">
-            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
-            <span>Hồ sơ Đề tài NCKH · Khoa Kỹ thuật biển — ĐH Nha Trang</span>
-          </div>
-          <h3 class="text-sm sm:text-base font-extrabold text-white mt-0.5 leading-snug">Nghiên cứu thiết kế mô hình hầm bảo quản sản phẩm trên tàu câu cá ngừ đại dương sử dụng vật liệu PU, Composite kết hợp hệ thống giám sát và dự báo nhiệt độ bằng IoT</h3>
-        </div>
-        <button type="button" data-close-modal="modalPricing" class="p-1.5 rounded-lg hover:bg-white/15 text-white shrink-0">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div class="p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-5 bg-slate-50">
-        <!-- 4-Layer IoT System Architecture -->
-        <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">Kiến trúc hệ thống IoT giám sát &amp; dự báo nhiệt độ (4 tầng)</h4>
-              <p class="text-[11px] text-slate-500">Luồng dữ liệu khép kín từ cảm biến trong hầm PU–Composite tới mô hình dự báo nhiệt độ &amp; cảnh báo trên tàu</p>
-            </div>
-            <span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Mở toàn bộ tính năng nghiên cứu</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-            <div class="p-3 rounded-lg bg-sky-50/70 border border-sky-200 space-y-1">
-              <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-sky-800">1. Tầng Cảm biến</div>
-              <p class="text-[11.5px] font-semibold text-slate-800">6× PT100 / DS18B20 IP68</p>
-              <p class="text-[11px] text-slate-600">Đo giữa khối đá cá (S3, đầu dò cố định), đáy hầm (S2), vách máy (S4), ngăn mũi (S1), hố thu (S5), nắp hầm (S6) + công tắc từ &amp; MQ-137. Nhiệt độ tâm cá đo bằng que đo cầm tay.</p>
-            </div>
-            <div class="p-3 rounded-lg bg-indigo-50/70 border border-indigo-200 space-y-1">
-              <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-indigo-800">2. Thu thập &amp; Truyền tin</div>
-              <p class="text-[11.5px] font-semibold text-slate-800">Cáp RS485 → Mạch chuyển RS485 → ESP32</p>
-              <p class="text-[11px] text-slate-600">Trên tàu không dùng Wi-Fi và không cần Internet: cảnh báo còi/đèn/màn hình &amp; lưu thẻ SD tại buồng lái; module 4G chỉ gửi về máy chủ khi có sóng.</p>
-            </div>
-            <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 space-y-1">
-              <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-amber-800">3. Dự báo Nhiệt độ IoT</div>
-              <p class="text-[11.5px] font-semibold text-slate-800">Xu hướng IoT &amp; Truyền nhiệt PU</p>
-              <p class="text-[11px] text-slate-600">Tính tốc độ tăng nhiệt từ 6 cảm biến IoT kết hợp phương trình truyền nhiệt vách PU–FRP (λ = 0.023 W/m·K) để dự báo +1h→+12h và tính lượng đá.</p>
-            </div>
-            <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1">
-              <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-emerald-800">4. Giám sát &amp; Cảnh báo</div>
-              <p class="text-[11.5px] font-semibold text-slate-800">Web App 2D/3D &amp; Còi</p>
-              <p class="text-[11px] text-slate-600">Trực quan hóa hầm 3D, cảnh báo ngưỡng song song độc lập (&gt;4°C / ngưỡng nhiệt), xuất hồ sơ PDF + QR truy xuất.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mode Switch: Experiment vs Real Vessel -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="text-xs text-slate-700">
-            <strong>Cấu hình mô hình hầm PU – Composite:</strong> Chọn phương án thiết kế để áp dụng thông số chiều dày PU &amp; kích thước hầm.
-          </div>
-          <div class="inline-flex rounded-xl bg-slate-200/80 p-1 text-xs">
-            <button type="button" data-bill-cycle="monthly" class="bill-cycle-btn px-3 py-1.5 rounded-lg font-bold bg-white text-[#0d2b4e] shadow-sm">Thông số thiết kế</button>
-            <button type="button" data-bill-cycle="yearly" class="bill-cycle-btn px-3 py-1.5 rounded-lg font-semibold text-slate-600">So sánh hiệu quả nhiệt</button>
-          </div>
-        </div>
-
-        <!-- 3 Research Configuration Tiers -->
-        <div id="pricingCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-
-        <!-- ESP32 MQTT / JSON Telemetry Protocol Box (Always Unlocked) -->
-        <div id="enterpriseApiBox" class="rounded-xl bg-white border border-slate-200 p-4 space-y-2.5"></div>
-
-        <!-- Quick Experimental Log Form -->
-        <form id="formPricingLead" class="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-bold text-sm text-slate-900">Ghi nhận nhật ký thử nghiệm / Hiệu chuẩn cảm biến IoT</div>
-            <span class="text-[11px] text-sky-700 font-semibold">Phòng Thí nghiệm Kỹ thuật biển • ĐH Nha Trang</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
-            <input id="leadName" required type="text" placeholder="Người thực hiện (VD: SV / GVHD)" class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50" />
-            <input id="leadPhone" required type="text" placeholder="Ghi chú (VD: Hiệu chuẩn 0°C băng tan)" class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50" />
-            <select id="leadPlan" class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-              <option value="Mô hình Lab (PU 100mm)">Mô hình Lab (PU 100mm + FRP)</option>
-              <option value="Tàu 19.5m (PU 120mm)" selected>Tàu câu cá ngừ 19.5m (PU 120mm)</option>
-              <option value="Hầm dài ngày (PU 150mm)">Hầm cải tiến dài ngày (PU 150mm)</option>
-            </select>
-            <button type="submit" class="px-4 py-2 rounded-lg font-bold bg-[#0d2b4e] hover:bg-[#193f70] text-white">Lưu ghi chú</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
   <!-- 2D Projector-Friendly Cabinet Screen Popup (opens when clicking the 3D cabinet screen) -->
   <div id="screenModal2D" class="hidden fixed inset-0 z-[70] bg-black/45 flex items-center justify-center p-4">
     <div class="bg-white border border-slate-300 rounded-lg max-w-2xl w-full p-5 space-y-4">
@@ -2614,14 +2519,10 @@
         <button id="btnCloseModal2D" type="button" class="px-3 py-1.5 rounded bg-slate-100 border border-slate-300 text-sm font-semibold text-slate-900 hover:bg-slate-200">Đóng</button>
       </div>
       <div id="m2dGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-200 text-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200 text-sm">
         <div class="p-3 rounded bg-slate-50 border border-slate-200">
           <div class="text-slate-600">Nhiệt độ trung bình</div>
           <div id="m2dAvg" class="text-xl font-semibold text-slate-900 mt-0.5 tabular-nums">-- °C</div>
-        </div>
-        <div class="p-3 rounded bg-slate-50 border border-slate-200">
-          <div class="text-slate-600">Xu hướng khí NH₃ (MQ-137)</div>
-          <div id="m2dNh3" class="text-base font-semibold text-slate-900 mt-1">--</div>
         </div>
         <div class="p-3 rounded bg-slate-50 border border-slate-200">
           <div class="text-slate-600">Trạng thái hệ thống</div>
@@ -7493,7 +7394,8 @@
         renderPricingCards(currentBillCycle);
         openModal('modalPricing');
       };
-      document.getElementById('btnOpenPricing').addEventListener('click', openPricingModal);
+      const btnOpenPricingEl = document.getElementById('btnOpenPricing');
+      if (btnOpenPricingEl) btnOpenPricingEl.addEventListener('click', openPricingModal);
       const listPricingBtn = document.getElementById('btnListOpenPricing');
       if (listPricingBtn) listPricingBtn.addEventListener('click', openPricingModal);
       document.querySelectorAll('.bill-cycle-btn').forEach(btn => {
@@ -7533,15 +7435,18 @@
         const nameInput = document.getElementById('leadName');
         if (nameInput) nameInput.focus();
       });
-      document.getElementById('formPricingLead').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('leadName').value.trim();
-        const phone = document.getElementById('leadPhone').value.trim();
-        const plan = document.getElementById('leadPlan').value;
-        e.target.reset();
-        closeModal('modalPricing');
-        showToast(`Đã lưu nhật ký thực nghiệm "${plan}" — ${name}: ${phone}`, 'success');
-      });
+      const formPricingLeadEl = document.getElementById('formPricingLead');
+      if (formPricingLeadEl) {
+        formPricingLeadEl.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('leadName').value.trim();
+          const phone = document.getElementById('leadPhone').value.trim();
+          const plan = document.getElementById('leadPlan').value;
+          e.target.reset();
+          closeModal('modalPricing');
+          showToast(`Đã lưu nhật ký thực nghiệm "${plan}" — ${name}: ${phone}`, 'success');
+        });
+      }
 
       document.getElementById('btnDetailSimulate').addEventListener('click', () => {
         if (appState.selectedVoyageId) runSimulation(appState.selectedVoyageId);
