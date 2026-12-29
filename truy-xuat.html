@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TunaHold Care · Truy xuất lịch sử nhiệt độ &amp; nhật ký</title>
+  <script src="./vendor/chart.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .header {
+      background: #0d2b4e;
+      color: #ffffff;
+      border: none;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-demo { background: #fef3c7; color: #92400e; }
+    .badge-ro { background: rgba(255,255,255,0.16); color: #e2e8f0; }
+    h1 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
+    h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; color: #0d2b4e; }
+    .sub { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 16px;
+      font-size: 14px;
+    }
+    .meta-item span { color: #64748b; }
+    .meta-item strong { color: #0f172a; font-weight: 600; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+    @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box.ok { background: #ecfdf5; border-color: #a7f3d0; }
+    .stat-label { font-size: 12px; color: #475569; text-transform: uppercase; font-weight: 600; }
+    .stat-val { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .stat-box.ok .stat-val { color: #047857; }
+    .chart-wrap { position: relative; height: 240px; width: 100%; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+    th {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .tbl-scroll { max-height: 280px; overflow: auto; border: 1px solid #e2e8f0; border-radius: 10px; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pill-bad { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .pill-warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .log-item {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #dc2626;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .log-item.resolved { border-left-color: #10b981; }
+    .log-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .log-meta { font-size: 12.5px; color: #475569; margin-bottom: 4px; }
+    .log-desc { font-size: 13px; color: #334155; margin: 0; }
+    .empty {
+      padding: 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .note {
+      font-size: 12.5px;
+      color: #475569;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .err {
+      text-align: center;
+      padding: 36px 20px;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <div class="card err">Đang tải hồ sơ truy xuất...</div>
+  </div>
+
+  <script>
+    (function () {
+      const app = document.getElementById('app');
+
+      function decodePayload(raw) {
+        let b64 = raw.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const jsonStr = new TextDecoder('utf-8').decode(bytes);
+        return JSON.parse(jsonStr);
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get('d') || (window.location.hash.startsWith('#d=') ? window.location.hash.slice(3) : '');
+
+      if (!raw) {
+        app.innerHTML = `
+          <div class="card err">
+            <h2>Không tìm thấy dữ liệu truy xuất</h2>
+            <p>Vui lòng quét mã QR từ báo cáo chuyến biển trong hệ thống TunaHold Care.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let data;
+      try {
+        data = decodePayload(raw);
+      } catch (e) {
+        app.innerHTML = `
+          <div class="card err">
+            <h2>Mã QR không hợp lệ hoặc đã bị cắt ngắn</h2>
+            <p>Không thể giải mã dữ liệu lịch sử nhiệt độ từ đường dẫn này.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const hist = Array.isArray(data.h) ? data.h : [];
+      const logs = Array.isArray(data.l) ? data.l : [];
+      const minT = Number(data.mn);
+      const maxT = Number(data.mx);
+
+      const histRowsHtml = hist.length
+        ? hist.map(pt => {
+            const t = pt[0];
+            const val = Number(pt[1]);
+            const out = val > maxT || val < minT;
+            return `
+              <tr>
+                <td>${esc(t)}</td>
+                <td><strong>${val.toFixed(1)} °C</strong></td>
+                <td><span class="pill ${out ? 'pill-bad' : 'pill-ok'}">${out ? 'Vượt ngưỡng' : 'Đạt ngưỡng'}</span></td>
+              </tr>
+            `;
+          }).join('')
+        : '<tr><td colspan="3">Không có điểm đo lịch sử.</td></tr>';
+
+      const logsHtml = logs.length
+        ? logs.map(item => {
+            const [t, sid, type, val, status, desc] = item;
+            const resolved = status === 'Đã xử lý';
+            return `
+              <div class="log-item ${resolved ? 'resolved' : ''}">
+                <div class="log-top">
+                  <span>${esc(sid)} · ${esc(type)}</span>
+                  <span class="pill ${resolved ? 'pill-ok' : 'pill-warn'}">${esc(status)}</span>
+                </div>
+                <div class="log-meta">Thời điểm: <strong>${esc(t)}</strong> · Giá trị ghi nhận: <strong>${esc(val)}</strong></div>
+                ${desc ? `<p class="log-desc">${esc(desc)}</p>` : ''}
+              </div>
+            `;
+          }).join('')
+        : '<div class="empty">Không ghi nhận sự cố hay cảnh báo nào trong chuyến biển này.</div>';
+
+      app.innerHTML = `
+        <div class="card header">
+          <div class="badges">
+            <span class="badge badge-demo">Dữ liệu mô phỏng</span>
+            <span class="badge badge-ro">Hồ sơ truy xuất · Chỉ xem</span>
+          </div>
+          <h1>TunaHold Care · Lịch sử nhiệt độ &amp; Nhật ký chuyến biển</h1>
+          <p class="sub">Mã hồ sơ: ${esc(data.c)} · Xuất lúc ${esc(data.is)}</p>
+        </div>
+
+        <div class="card">
+          <h2>1. Thông tin chuyến biển</h2>
+          <div class="meta-grid">
+            <div class="meta-item"><span>Số hiệu tàu: </span><strong>${esc(data.v)}</strong></div>
+            <div class="meta-item"><span>Thuyền trưởng: </span><strong>${esc(data.cap)}</strong></div>
+            <div class="meta-item"><span>Loài thủy sản: </span><strong>${esc(data.sp)}</strong></div>
+            <div class="meta-item"><span>Ngư trường: </span><strong>${esc(data.rt)}</strong></div>
+            <div class="meta-item"><span>Dải nhiệt bảo quản: </span><strong>${minT.toFixed(1)} ~ ${maxT.toFixed(1)} °C</strong></div>
+            <div class="meta-item"><span>Tổng điểm đo gốc: </span><strong>${esc(data.n)} điểm đo</strong></div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="stat-label">Nhiệt độ TB</div>
+            <div class="stat-val">${Number(data.avg).toFixed(1)}°C</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Min / Max</div>
+            <div class="stat-val">${Number(data.lo).toFixed(1)}° / ${Number(data.hi).toFixed(1)}°</div>
+          </div>
+          <div class="stat-box ok">
+            <div class="stat-label">Đạt ngưỡng nhiệt</div>
+            <div class="stat-val">${esc(data.ok)}%</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Biểu đồ &amp; Lịch sử nhiệt độ hầm</h2>
+          <div class="chart-wrap"><canvas id="traceChart"></canvas></div>
+          <div class="tbl-scroll" style="margin-top: 14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Thời điểm</th>
+                  <th>Nhiệt độ TB hầm</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody>${histRowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3. Nhật ký cảnh báo &amp; Xử lý sự cố (${logs.length})</h2>
+          ${logsHtml}
+        </div>
+
+        <div class="note">
+          <strong>Lưu ý:</strong> Đây là <strong>Dữ liệu mô phỏng</strong> phục vụ trình bày hệ thống. Dữ liệu nhiệt độ hầm không thay thế việc kiểm tra trực tiếp chất lượng cá (cảm quan, đo tâm cá, kiểm nghiệm).
+        </div>
+      `;
+
+      const ctx = document.getElementById('traceChart');
+      if (ctx && typeof Chart !== 'undefined' && hist.length) {
+        new Chart(ctx.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: hist.map(p => p[0]),
+            datasets: [
+              {
+                label: 'Nhiệt độ TB hầm (°C)',
+                data: hist.map(p => Number(p[1])),
+                borderColor: '#0284c7',
+                backgroundColor: 'rgba(2, 132, 199, 0.12)',
+                fill: true,
+                borderWidth: 2.2,
+                tension: 0.25,
+                pointRadius: 3
+              },
+              {
+                label: 'Ngưỡng trên (' + maxT.toFixed(1) + '°C)',
+                data: hist.map(() => maxT),
+                borderColor: '#dc2626',
+                borderWidth: 1.5,
+                borderDash: [5, 4],
+                pointRadius: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+            scales: {
+              y: { title: { display: true, text: '°C' } }
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
